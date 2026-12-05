@@ -1,175 +1,196 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ananya Yadav | Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* High-contrast gradient accents */
-        .accent-text {
-            background: linear-gradient(90deg, #400e7d, #93128f);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .accent-border {
-            border-image: linear-gradient(90deg, #dc2626, #2563eb) 1;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ananya Yadav · builds things for the web, the cloud and big data</title>
+<meta name="description" content="Ananya Yadav is a Computer Engineering student in Mumbai building full-stack apps, data pipelines and cloud projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2FF;--card:#fff;--ink:#1A1530;--mute:#5B5675;--sh:#1A1530;--a:#B9A6FF;--on:#1A1530;--d:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--b:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--h:"Caveat","Comic Sans MS",cursive;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#130F26;--card:#1E1938;--ink:#F4F2FF;--mute:#A9A4C7;--sh:var(--a);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#130F26;--card:#1E1938;--ink:#F4F2FF;--mute:#A9A4C7;--sh:var(--a);color-scheme:dark}
+:root[data-accent="mint"]{--a:#7CE8C4}:root[data-accent="coral"]{--a:#FF9A8A}:root[data-accent="sky"]{--a:#86C8FF}:root[data-accent="sun"]{--a:#FFDE66}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+a{color:inherit}h1,h2,h3{font-family:var(--d);margin:0;line-height:1;letter-spacing:-.03em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.w{max-width:1100px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 24px var(--d);text-decoration:none;letter-spacing:-.04em}
+.logo i{font-style:normal;color:var(--a);-webkit-text-stroke:0}
+.r{display:flex;align-items:center;gap:14px}
+.sw{display:flex;gap:7px}
+.sw button{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;padding:0;transition:transform .15s}
+.sw button:hover{transform:scale(1.2)}.sw button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+#th{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+.nl{display:flex;gap:4px}.nl a{padding:6px 12px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none}.nl a:hover{background:var(--a);color:var(--on)}
+/* hero */
+.hero{padding:56px 0 40px;position:relative}
+.pill{display:inline-flex;gap:10px;align-items:center;border:2px solid var(--ink);background:var(--card);border-radius:99px;padding:6px 16px;font-weight:600;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:#18C68B;animation:p 1.8s infinite}@keyframes p{50%{opacity:.25}}
+h1{font-size:clamp(3.6rem,13.5vw,10.5rem);font-weight:800;margin:26px 0 8px;letter-spacing:-.055em;line-height:.9}
+h1 span{display:inline-block;background:var(--a);color:var(--on);padding:0 .12em;border-radius:.14em;transform:rotate(-2deg);box-shadow:6px 6px 0 var(--sh)}
+.sub{font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--mute);max-width:30em;margin:26px 0 34px}
+.says{list-style:none;margin:0 0 40px;padding:0;border-top:2px solid var(--ink)}
+.says li{font:500 clamp(1.25rem,3vw,2rem)/1.2 var(--d);letter-spacing:-.02em;padding:16px 8px;border-bottom:2px solid var(--ink);transition:background .2s,padding .2s}
+.says li:hover{background:var(--a);color:var(--on);padding-left:22px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-weight:600;text-decoration:none;padding:12px 22px;border:2px solid var(--ink);border-radius:99px;background:var(--card);box-shadow:4px 4px 0 var(--sh);transition:transform .12s,box-shadow .12s;cursor:pointer;font-size:16px;font-family:inherit;color:var(--ink)}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}.btn.p{background:var(--a);color:var(--on)}
+.stk{position:absolute;right:0;top:24px;font:700 26px/1.05 var(--h);background:#FFDE66;color:#1A1530;border:2px solid #1A1530;padding:14px 18px;border-radius:14px;transform:rotate(7deg);box-shadow:4px 4px 0 var(--sh);text-align:center;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(4deg) translateY(-6px)}}
+/* marquee */
+.mq{margin-top:56px;border-block:2px solid var(--ink);background:var(--a);color:var(--on);overflow:hidden;transform:rotate(-1deg) scale(1.02)}
+.mq div{display:flex;width:max-content;animation:m 32s linear infinite}
+.mq span{font:800 1.5rem var(--d);padding:14px 22px;white-space:nowrap}.mq span::after{content:"✦";margin-left:44px}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:110px 0 0}
+.t{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;margin-bottom:12px}
+.lead{color:var(--mute);margin:0 0 36px;max-width:34em}
+/* work */
+details{border:2px solid var(--ink);border-radius:22px;background:var(--card);margin-bottom:18px;box-shadow:6px 6px 0 var(--sh);transition:transform .15s}
+details:hover{transform:translate(-2px,-2px)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:22px 26px}
+summary::-webkit-details-marker{display:none}
+.em{font-size:2.2rem;width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:var(--a);border:2px solid var(--ink);flex:none}
+summary h3{font-size:clamp(1.4rem,3.4vw,2.2rem);flex:1}
+.m{font:700 22px var(--h);background:#FFDE66;color:#1A1530;border:2px solid #1A1530;padding:4px 14px;border-radius:99px;transform:rotate(-3deg);white-space:nowrap}
+.pl{font:800 28px var(--d);transition:transform .25s}details[open] .pl{transform:rotate(45deg)}
+.bd{padding:0 26px 26px 108px}.bd p{margin:0 0 10px;color:var(--mute);max-width:40em}
+.tg{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:16px 0 0}
+.tg li,.ch span{border:2px solid var(--ink);border-radius:99px;padding:3px 13px;font-size:14px;font-weight:600;background:var(--bg)}
+.bd a{display:inline-block;margin-top:14px;font-weight:600;text-underline-offset:4px}
+/* story */
+.st{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:0 0 30px}
+.tl time{font:700 22px/1.2 var(--h);color:var(--mute);padding-top:2px}
+.tl h3{font-size:1.35rem;margin-bottom:6px;letter-spacing:-.02em}
+.tl p{margin:0;color:var(--mute);font-size:16px;line-height:1.55}
+.wins{display:grid;gap:16px;align-content:start}
+.win{border:2px solid var(--ink);border-radius:20px;padding:22px 24px;background:var(--card);box-shadow:5px 5px 0 var(--sh)}
+.win:first-child{background:var(--a);color:var(--on)}
+.win h3{font-size:1.3rem;margin-bottom:6px;letter-spacing:-.02em}.win p{margin:0;font-size:15.5px;line-height:1.5;color:inherit;opacity:.85}
+/* toolbox */
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 40px}
+.tb h3{font-size:1.1rem;margin-bottom:12px;letter-spacing:-.01em}.ch{display:flex;flex-wrap:wrap;gap:8px}
+/* contact */
+.ct{margin-top:120px;background:var(--a);color:var(--on);border-block:2px solid var(--ink);padding:80px 0}
+.ct h2{font-size:clamp(3.4rem,13vw,10rem);font-weight:800;letter-spacing:-.06em;line-height:.88;margin-bottom:26px}
+.ct p{font-size:1.2rem;margin:0 0 30px;max-width:28em}
+.ct .btn{background:#fff;color:#1A1530;border-color:#1A1530;box-shadow:4px 4px 0 #1A1530}
+.ln{display:flex;flex-wrap:wrap;gap:26px;margin-top:36px;font:700 1.15rem var(--d)}.ln a{text-underline-offset:5px}
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+@media(max-width:820px){.st,.tb{grid-template-columns:1fr}.nl a:not(:last-child){display:none}.stk{display:none}.bd{padding:0 22px 22px}.em{width:52px;height:52px;font-size:1.7rem}summary{padding:18px}.m{display:none}.tl li{grid-template-columns:80px 1fr}.sw{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-gradient-to-br from-sky-200 to-pink-200 min-h-screen text-gray-900 font-sans antialiased selection:bg-blue-200">
+<body>
+<header><div class="w"><nav aria-label="Main">
+<a class="logo" href="#top">ananya<i>.</i></a>
+<div class="r"><div class="nl"><a href="#work">Work</a><a href="#story">Story</a><a href="#tools">Toolbox</a><a href="#hi">Say hi</a></div>
+<div class="sw" role="group" aria-label="Accent colour"><button type="button" data-c="lilac" style="background:#B9A6FF" aria-label="Lilac" aria-pressed="true"></button><button type="button" data-c="mint" style="background:#7CE8C4" aria-label="Mint" aria-pressed="false"></button><button type="button" data-c="coral" style="background:#FF9A8A" aria-label="Coral" aria-pressed="false"></button><button type="button" data-c="sky" style="background:#86C8FF" aria-label="Sky" aria-pressed="false"></button><button type="button" data-c="sun" style="background:#FFDE66" aria-label="Sun" aria-pressed="false"></button></div>
+<button id="th" type="button" aria-label="Switch light or dark theme">◐</button></div>
+</nav></div></header>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full bg-white/70 backdrop-blur-md shadow-sm z-50">
-        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-xl font-bold tracking-tighter">Ananya Yadav</a>
-            <div class="space-x-6 text-sm font-medium">
-                <a href="#education" class="hover:text-blue-600 transition">Education</a>
-                <a href="#skills" class="hover:text-blue-600 transition">Skills</a>
-                <a href="#experience" class="hover:text-blue-600 transition">Experience</a>
-                <a href="#projects" class="hover:text-blue-600 transition">Projects</a>
-            </div>
-        </div>
-    </nav>
+<main id="top">
+<div class="w hero">
+<div class="stk" aria-hidden="true">Guinness<br>World Record<br>★ holder</div>
+<span class="pill"><span class="dot"></span><span id="clk">Mumbai</span> · open to internships</span>
+<h1>Hi, I’m <span>Ananya.</span></h1>
+<p class="sub">Computer Engineering student, Technical Lead at AWS Students Builder Group, and someone who ships things to the internet before they’re perfect.</p>
+<ul class="says">
+<li>I build full-stack apps people actually open.</li>
+<li>I make a million messy records behave.</li>
+<li>I teach cloud to a room full of builders.</li>
+<li>I turn hackathon weekends into working products.</li>
+</ul>
+<div class="row"><a class="btn p" href="mailto:ananyayadav2346@gmail.com">Email me</a><a class="btn" href="https://github.com/ananyayadav2" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ananya-yadav-62a335378/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://leetcode.com/u/_ananyayadav/" target="_blank" rel="noopener">LeetCode</a></div>
+</div>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
-    <!-- Header / Hero Section -->
-    <header class="pt-32 pb-20 px-6 max-w-5xl mx-auto flex flex-col justify-center min-h-[60vh]">
-        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-gray-900 mb-4">
-            Hi, I'm <span class="accent-text">Ananya Yadav</span>.
-        </h1>
-        <p class="text-xl md:text-2xl text-gray-800 mb-8 max-w-2xl font-medium">
-            Computer Engineering student with a strong foundation in problem-solving, programming, and technology-driven innovation, building scalable applications, intelligent UIs, and robust data engines.
-        </p>
-        <div class="flex flex-wrap gap-4 text-sm font-medium">
-            <a href="mailto:ananyayadav2346@gmail.com" class="px-6 py-3 bg-gray-900 text-white rounded-md hover:bg-gray-800 transition shadow-md">Email Me</a>
-            <a href="https://linkedin.com/in/Ananya" target="_blank" class="px-6 py-3 bg-white border border-gray-300 rounded-md hover:border-blue-600 hover:text-blue-600 transition shadow-sm">LinkedIn</a>
-            <a href="https://github.com/Ananya" target="_blank" class="px-6 py-3 bg-white border border-gray-300 rounded-md hover:border-gray-900 transition shadow-sm">GitHub</a>
-            <a href="https://leetcode.com/Ananya" target="_blank" class="px-6 py-3 bg-white border border-gray-300 rounded-md hover:border-red-600 hover:text-red-600 transition shadow-sm">LeetCode</a>
-        </div>
-    </header>
+<div class="w"><section id="work">
+<h2 class="t">Things I’ve made</h2>
+<p class="lead">Four projects, all deployed. Click one to open it up.</p>
+<details open><summary><span class="em">⚡</span><h3>UI/UX Generator</h3><span class="m">80% faster</span><span class="pl">+</span></summary><div class="bd">
+<p>Describe an interface in plain English and get production-ready React components back. An AI-integrated engine parses free-form language into structured layouts, so design-to-code happens in minutes, not days.</p>
+<p>Responsive Tailwind output, type-safe, with continuous deployment on Vercel.</p>
+<ul class="tg"><li>Next.js</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>Tailwind CSS</li><li>Vercel</li></ul></div></details>
+<details><summary><span class="em">🗺️</span><h3>Hidden Gems</h3><span class="m">100+ spots</span><span class="pl">+</span></summary><div class="bd">
+<p>A discovery platform for the cafes, study corners and offbeat places in Mumbai that never make the usual lists.</p>
+<p>It has a Smart Day-Out Planner, reviews with photo uploads, and the whole site works in English, Hindi and Marathi.</p>
+<ul class="tg"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>Vercel</li></ul></div></details>
+<details><summary><span class="em">🔍</span><h3>Multilingual Fake News Detector</h3><span class="m">94.95% accurate</span><span class="pl">+</span></summary><div class="bd">
+<p>Paste a headline in English, Hindi or Marathi and get a live credibility score. A Random Forest model trained on the WELFake dataset reaches 94.95% accuracy on English misinformation.</p>
+<p>It also pulls live news to cross-check claims. Deployed on Streamlit Cloud.</p>
+<ul class="tg"><li>Python</li><li>Streamlit</li><li>Random Forest</li><li>Live news retrieval</li></ul></div></details>
+<details><summary><span class="em">🧊</span><h3>CSM Data Engine</h3><span class="m">1M+ records</span><span class="pl">+</span></summary><div class="bd">
+<p>A PySpark pipeline built for messy, high-volume data. Bad rows are routed to quarantine instead of breaking the run, and dynamic Z-score checks catch outliers across more than a million records.</p>
+<p>Clean data lands in an Apache Iceberg lakehouse with ACID transactions.</p>
+<ul class="tg"><li>Python</li><li>PySpark</li><li>Apache Iceberg</li></ul></div></details>
+</section>
 
-    <!-- Education Section -->
-    <section id="education" class="py-20 px-6">
-        <div class="max-w-5xl mx-auto border-l-4 accent-border pl-6">
-            <h2 class="text-3xl font-bold mb-8">Education</h2>
-            <div class="bg-white/60 backdrop-blur-sm p-6 rounded-lg shadow-sm border border-white/50">
-                <h3 class="text-xl font-bold text-gray-900">Usha Mittal Institute of Technology, SNDT Women's University</h3>
-                <p class="text-gray-700 font-medium mb-2">Bachelor of Technology in Computer Engineering (2025 - 2029)</p>
-                <p class="text-gray-900"><strong>Current GPA:</strong> 8.81/10.0</p>
-            </div>
-        </div>
-    </section>
+<section id="story">
+<h2 class="t">The story so far</h2>
+<p class="lead">Started B.Tech in 2025. Haven’t slowed down since.</p>
+<div class="st">
+<ol class="tl">
+<li><time>Nov 2026</time><div><h3>Technical Lead, AWS Students Builder Group</h3><p>Running live demos and labs on core AWS services, planning the curriculum, and mentoring members on cloud architecture.</p></div></li>
+<li><time>May – Aug 2026</time><div><h3>Open-source contributor, GSSoC (AI/Agents track)</h3><p>Shipped features, fixed bugs, improved docs and joined code reviews with maintainers.</p></div></li>
+<li><time>Sep 2025</time><div><h3>Junior Council Member, CSI UMIT</h3><p>Helped organise 5+ technical events, workshops and coding competitions.</p></div></li>
+<li><time>2025</time><div><h3>B.Tech, Computer Engineering</h3><p>Usha Mittal Institute of Technology, SNDT Women’s University. Current GPA 8.81 / 10.</p></div></li>
+</ol>
+<div class="wins">
+<div class="win"><h3>Top 35 of 100,000+ · Guinness World Record</h3><p>Regional finalist at the Aspire for Her × Logitech Women Who Master Hackathon, part of a certified Guinness World Record initiative for women in STEM.</p></div>
+<div class="win"><h3>Hackathon podiums</h3><p>Podium and finalist finishes at CSI, ACM and IEEE hackathons, building full-stack MVPs against the clock.</p></div>
+<div class="win"><h3>Google Cloud Study Jam</h3><p>20 hands-on modules, deploying microservices on Google Cloud with GDG UMIT.</p></div>
+</div></div>
+</section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 px-6 max-w-5xl mx-auto">
-        <h2 class="text-3xl font-bold mb-8">Technical Skills</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-white/80 backdrop-blur-sm p-6 shadow-sm border border-white rounded-lg">
-                <h3 class="font-bold text-lg mb-3 accent-text">Languages & Frameworks</h3>
-                <p class="text-gray-700 leading-relaxed">C, C++, HTML, CSS, Python, TypeScript, Next.js, React, Node.js, Tailwind CSS, Java, JavaScript, PySpark, Apache Iceberg, Streamlit</p>
-            </div>
-            <div class="bg-white/80 backdrop-blur-sm p-6 shadow-sm border border-white rounded-lg">
-                <h3 class="font-bold text-lg mb-3 accent-text">Tools & Platforms</h3>
-                <p class="text-gray-700 leading-relaxed">Vercel, Git, GitHub, Android Studio, VS Code</p>
-            </div>
-            <div class="bg-white/80 backdrop-blur-sm p-6 shadow-sm border border-white rounded-lg">
-                <h3 class="font-bold text-lg mb-3 accent-text">Core Coursework</h3>
-                <p class="text-gray-700 leading-relaxed">Data Structures and Algorithms (DSA), Object-Oriented Programming (OOP), Microservices, Operating Systems, Computer Networks</p>
-            </div>
-            <div class="bg-white/80 backdrop-blur-sm p-6 shadow-sm border border-white rounded-lg">
-                <h3 class="font-bold text-lg mb-3 accent-text">Other Skills</h3>
-                <p class="text-gray-700 leading-relaxed">MS Office Suite, Canva, Public Speaking, Creative Writing</p>
-            </div>
-        </div>
-    </section>
+<section id="tools">
+<h2 class="t">Toolbox</h2>
+<p class="lead">What I reach for first.</p>
+<div class="tb">
+<div><h3>Languages</h3><div class="ch"><span>C</span><span>C++</span><span>Python</span><span>TypeScript</span><span>HTML</span><span>CSS</span></div></div>
+<div><h3>Web</h3><div class="ch"><span>React</span><span>Next.js</span><span>Node.js</span><span>Tailwind CSS</span><span>Streamlit</span></div></div>
+<div><h3>Data and cloud</h3><div class="ch"><span>AWS</span><span>PySpark</span><span>Apache Iceberg</span><span>Google Cloud</span><span>Vercel</span></div></div>
+<div><h3>Computer science</h3><div class="ch"><span>DSA</span><span>OOP</span><span>Microservices</span><span>Operating Systems</span><span>Computer Networks</span></div></div>
+<div><h3>Tools</h3><div class="ch"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Android Studio</span><span>Canva</span></div></div>
+<div><h3>Off the keyboard</h3><div class="ch"><span>Public speaking</span><span>Creative writing</span></div></div>
+</div></section></div>
 
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 px-6">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl font-bold mb-8">Experience</h2>
-            <div class="space-y-8">
-                <!-- GSSOC -->
-                <div class="bg-white/60 backdrop-blur-sm p-6 rounded-lg shadow-sm border border-white/50">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
-                        <h3 class="text-xl font-bold text-gray-900">GirlScript Summer of Code (GSSOC)</h3>
-                        <span class="text-blue-700 font-bold text-sm md:text-base">May 2026 - Present</span>
-                    </div>
-                    <p class="text-gray-900 font-semibold mb-3">Contributor</p>
-                    <ul class="list-disc list-inside text-gray-700 space-y-2">
-                        <li>Contributed to open-source projects under the GSSOC initiative, collaborating with maintainers to implement new features, fix bugs, and enhance documentation.</li>
-                        <li>Gained hands-on experience in code review processes and engaging with the open-source community.</li>
-                    </ul>
-                </div>
-                <!-- CSI -->
-                <div class="bg-white/60 backdrop-blur-sm p-6 rounded-lg shadow-sm border border-white/50">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
-                        <h3 class="text-xl font-bold text-gray-900">Computer Society of India (CSI), UMIT</h3>
-                        <span class="text-blue-700 font-bold text-sm md:text-base">Sep 2025 - May 2026</span>
-                    </div>
-                    <p class="text-gray-900 font-semibold mb-3">Representative</p>
-                    <ul class="list-disc list-inside text-gray-700 space-y-2">
-                        <li>Organised and coordinated key technical events and student-focused software development activities.</li>
-                        <li>Collaborated with faculty and student peers to execute core academic, technical, and programming initiatives.</li>
-                        <li>Assisted in strategic planning and logistics management for hands-on technical workshops and coding competitions.</li>
-                    </ul>
-                </div>
-                <!-- Google Cloud -->
-                <div class="bg-white/60 backdrop-blur-sm p-6 rounded-lg shadow-sm border border-white/50">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2">
-                        <h3 class="text-xl font-bold text-gray-900">Google Cloud Study Jam Campaign GDG UMIT</h3>
-                        <span class="text-blue-700 font-bold text-sm md:text-base">Oct 2025 - Nov 2025</span>
-                    </div>
-                    <p class="text-gray-900 font-semibold mb-3">Campaign Participant</p>
-                    <ul class="list-disc list-inside text-gray-700 space-y-2">
-                        <li>Completed 20 curriculum modules in cloud architecture, compute management, and core container infrastructures.</li>
-                        <li>Gained hands-on experience utilising sandbox environments to deploy scalable microservice applications via Google Cloud.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="ct" id="hi"><div class="w">
+<h2>Say hi.</h2>
+<p>Got an internship, a project or a hackathon team that needs a builder? My inbox is open.</p>
+<div class="row"><a class="btn" href="mailto:ananyayadav2346@gmail.com">ananyayadav2346@gmail.com</a><button class="btn" type="button" id="cp">Copy email</button><a class="btn" href="tel:+919372897053">+91 93728 97053</a></div>
+<div class="ln"><a href="https://github.com/ananyayadav2" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ananya-yadav-62a335378/" target="_blank" rel="noopener">LinkedIn</a><a href="https://leetcode.com/u/_ananyayadav/" target="_blank" rel="noopener">LeetCode</a></div>
+</div></div>
+<div class="w"><footer>© 2026 Ananya Yadav. Made in Mumbai.</footer></div>
+</main>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 px-6 max-w-5xl mx-auto">
-        <h2 class="text-3xl font-bold mb-8">Featured Projects</h2>
-        <div class="grid grid-cols-1 gap-8">
-            <!-- UI/UX Generator -->
-            <div class="bg-white/90 backdrop-blur-sm p-8 shadow-md border border-white rounded-lg hover:shadow-lg transition">
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">UI/UX Generator</h3>
-                <p class="text-sm font-bold text-blue-700 mb-4">Next.js, TypeScript, React, Node.js, Tailwind CSS, Vercel</p>
-                <ul class="list-disc list-inside text-gray-700 space-y-2">
-                    <li>Engineered an AI-integrated automation engine using Next.js and TypeScript to parse unconstrained natural language into production ready React components, accelerating design to code workflows by 80%.</li>
-                    <li>Developed a systematic parser that translates structural parameters directly into fully responsive, aesthetically structured UI layouts utilizing Tailwind CSS utility classes.</li>
-                    <li>Configured deployment architectures on Vercel utilizing optimized build hooks and strict, type-safe TypeScript compilation to ensure continuous delivery and high performance.</li>
-                </ul>
-            </div>
-            <!-- CSM Data Engine -->
-            <div class="bg-white/90 backdrop-blur-sm p-8 shadow-md border border-white rounded-lg hover:shadow-lg transition">
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">Central Statistical Monitoring (CSM) Data Engine</h3>
-                <p class="text-sm font-bold text-blue-700 mb-4">Python, PySpark, Apache Iceberg</p>
-                <ul class="list-disc list-inside text-gray-700 space-y-2">
-                    <li>Built a high-volume PySpark processing pipeline featuring automated data isolation and an Apache Iceberg transactional lakehouse storage tier.</li>
-                    <li>Developed defensive quarantine routing and dynamic Z-score statistical baselines to separate corrupt entries and detect outliers across 1M+ records without static thresholds.</li>
-                    <li>Ensured data reliability and optimized storage workflows by integrating automated Pytest evaluation frameworks and Apache Iceberg's ACID transactional catalog.</li>
-                </ul>
-            </div>
-            <!-- CinemaMatch -->
-            <div class="bg-white/90 backdrop-blur-sm p-8 shadow-md border border-white rounded-lg hover:shadow-lg transition">
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">CinemaMatch Recommendation Engine</h3>
-                <p class="text-sm font-bold text-blue-700 mb-4">Python, Streamlit, Pandas, Git</p>
-                <ul class="list-disc list-inside text-gray-700 space-y-2">
-                    <li>Engineered and deployed an end-to-end personalized entertainment mapping workspace running on the Streamlit Community Cloud, featuring an interactive UI that links movie titles directly to their respective IMDb pages.</li>
-                    <li>Integrated data pipelines using Pandas to safely read, isolate, clean, and map multi-dimensional user preferences against a curated database of 90+ movies.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900/95 py-8 text-center text-gray-300">
-        <p>&copy; 2026 Ananya Yadav. All rights reserved.</p>
-        <p class="text-sm mt-2">Mobile: +91 9372897053</p>
-    </footer>
-
+<script>
+(function(){
+var R=document.documentElement,$=function(i){return document.getElementById(i)};
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function acc(c){R.setAttribute('data-accent',c);document.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c)})}
+var sa=load('accent');if(sa)acc(sa);
+document.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',function(){acc(b.dataset.c);save('accent',b.dataset.c)})});
+var st=load('theme');if(st)R.setAttribute('data-theme',st);
+$('th').addEventListener('click',function(){var d=R.getAttribute('data-theme')==='dark'||(!R.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=d?'light':'dark';R.setAttribute('data-theme',n);save('theme',n)});
+var items=['Next.js','React','TypeScript','Python','PySpark','Apache Iceberg','AWS','Tailwind CSS','Node.js','Streamlit','C++','Google Cloud'];
+var h='';for(var k=0;k<2;k++)items.forEach(function(x){h+='<span>'+x+'</span>'});$('mq').innerHTML=h+h;
+function tick(){try{$('clk').textContent='Mumbai, '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'})}catch(e){}}
+tick();setInterval(tick,30000);
+$('cp').addEventListener('click',function(){var b=this,t='ananyayadav2346@gmail.com';
+function ok(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy email'},1800)}
+try{navigator.clipboard.writeText(t).then(ok,function(){location.href='mailto:'+t})}catch(e){location.href='mailto:'+t}});
+})();
+</script>
 </body>
 </html>
